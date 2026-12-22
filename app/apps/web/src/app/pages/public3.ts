@@ -67,7 +67,7 @@ export class SimpleForm {
         <aside class="side card col-s">
           <h3 class="h4">What to expect</h3>
           <p class="sm">A warm welcome, about 90 minutes of praise, the Word and prayer. Kids have their own programme.</p>
-          <p class="sm"><strong>Sunday 09:00</strong><br>12 Church Street, Cape Town</p>
+          <p class="sm"><strong>Sunday 09:00</strong><br>Geneva Rd, South Hills, Johannesburg, 2197</p>
           <a class="btn btn-ghost btn-sm" routerLink="/contact">Contact us instead</a>
         </aside>
       </div>
@@ -101,7 +101,7 @@ export class NewHerePage {
         </div>
         <aside class="side card col-s">
           <h3 class="h4">Church office</h3>
-          <p class="sm">12 Church Street, Cape Town, 8001</p>
+          <p class="sm">Geneva Rd, South Hills, Johannesburg, 2197</p>
           <p class="sm"><a href="tel:+27215550100">+27 21 555 0100</a></p>
           <p class="sm"><a href="mailto:hello@perfectingsaints.org">hello@perfectingsaints.org</a></p>
           <a class="btn btn-ghost btn-sm" routerLink="/prayer">Send a prayer request</a>

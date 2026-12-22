@@ -35,7 +35,7 @@ export class SearchField {
       <div class="wrap col" style="gap:20px">
         <span class="eyebrow">Welcome home</span>
         <h1 class="h1">Perfecting Centre Church</h1>
-        <p class="lead" style="max-width:54ch">A family of believers in Cape Town, growing in the love of God and serving our city. Come as you are.</p>
+        <p class="lead" style="max-width:54ch">A family of believers in Johannesburg, growing in the love of God and serving our city. Come as you are.</p>
         <div class="row-s">
           <a class="btn btn-flame" routerLink="/new-here">I'm new here</a>
           <a class="btn btn-ghost-w" routerLink="/sermons">Watch a sermon</a>
@@ -120,7 +120,7 @@ export class HomePage implements OnInit {
   standalone: true,
   imports: [PageHero, SectionComponent, RouterLink],
   template: `
-    <app-phero eyebrow="About us" title="We are Perfecting Centre Church" lead="A family of believers in Cape Town, growing in the love of God and serving our city."></app-phero>
+    <app-phero eyebrow="About us" title="We are Perfecting Centre Church" lead="A family of believers in Johannesburg, growing in the love of God and serving our city."></app-phero>
     <app-section>
       <div class="split">
         <div class="main col">
@@ -135,7 +135,7 @@ export class HomePage implements OnInit {
         </div>
         <aside class="side card col-s">
           <h3 class="h4">Visit us</h3>
-          <p class="sm">12 Church Street<br>Cape Town, 8001</p>
+          <p class="sm">12 Church Street<br>Johannesburg</p>
           <p class="sm"><strong>Sunday Service</strong> 09:00</p>
           <a class="btn btn-flame btn-sm btn-block" routerLink="/new-here">Plan your visit</a>
           <a class="btn btn-ghost btn-sm btn-block" routerLink="/contact">Contact us</a>

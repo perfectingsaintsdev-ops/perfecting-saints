@@ -49,7 +49,7 @@ const NAV = [
           <div class="g4">
             <div class="col-s">
               <a class="brand" routerLink="/"><app-mark [size]="26"></app-mark>Perfecting Centre Church</a>
-              <p class="sm" style="margin-top:8px">A family of believers in Cape Town, growing in the love of God and serving our city.</p>
+              <p class="sm" style="margin-top:8px">A family of believers in Johannesburg, growing in the love of God and serving our city.</p>
             </div>
             <div class="col-s">
               <h4>Visit</h4>
