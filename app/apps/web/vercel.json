@@ -1,4 +1,5 @@
 {
+  "buildCommand": "npm run build && cd ../../../bible-reader && npm ci --ignore-scripts && npm run build && cp -r dist ../app/apps/web/dist/web/browser/bible",
   "outputDirectory": "dist/web/browser",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/|bible/).*)", "destination": "/index.html" }]
 }
