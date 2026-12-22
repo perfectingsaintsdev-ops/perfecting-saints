@@ -151,3 +151,15 @@ app-public-bible,app-bible-reader,app-bible-embed{display:flex;flex:1;min-height
 .dialog-back{position:fixed;inset:0;background:rgba(20,22,58,.55);display:grid;place-items:center;z-index:900;padding:16px}
 .dialog{background:var(--card);border-radius:18px;padding:24px;width:min(100%,420px);border:1px solid var(--line)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Member pages sit under the site header; the bottom nav is fixed while signed in */
+.m-shell{min-height:0;background:transparent}
+.m-shell .phone{max-width:720px;height:auto;overflow:visible;box-shadow:none;background:transparent}
+.m-shell .ph-body{flex:1 0 auto}
+@media(min-width:700px){.m-shell{padding:0}.m-shell .phone{height:auto;border-radius:0}}
+.page.has-tabs{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.app-tabs{position:fixed;left:0;right:0;bottom:0;z-index:800;justify-content:center;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.app-tabs .tab{max-width:140px}
+.page.bible app-member-shell,.page.bible .m-shell,.page.bible .m-shell .phone{display:flex;flex:1;min-height:0}
+.page.bible app-member-shell,.page.bible .m-shell .phone{flex-direction:column}
+.page.bible .m-shell .ph-body{flex:1 1 0;min-height:0}

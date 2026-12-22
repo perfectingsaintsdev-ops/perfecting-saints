@@ -56,9 +56,9 @@ export const routes: Routes = [
   { path: 'app/member-new-password', loadComponent: () => import('./pages/member-auth').then((m) => m.MemberNewPasswordPage), title: 'New password' },
   {
     path: 'app',
-    component: MemberShell,
+    component: PublicLayout,
     canActivate: [authGuard],
-    children: [
+    children: [{ path: '', component: MemberShell, children: [
       { path: '', pathMatch: 'full', redirectTo: 'member-home' },
       { path: 'member-home', loadComponent: () => import('./pages/member1').then((m) => m.MemberHomePage), title: 'Home' },
       { path: 'my-events', loadComponent: () => import('./pages/member1').then((m) => m.MyEventsPage), title: 'Events' },
@@ -89,7 +89,7 @@ export const routes: Routes = [
       { path: 'install', loadComponent: () => import('./pages/member3').then((m) => m.InstallPage), title: 'Install the app' },
       { path: 'push-prompt', loadComponent: () => import('./pages/member3').then((m) => m.PushPromptPage), title: 'Notifications' },
       { path: 'member-onboarding', loadComponent: () => import('./pages/member-auth').then((m) => m.MemberOnboardingPage), title: 'Welcome' },
-    ],
+    ] }],
   },
 
   /* ---------- admin ---------- */

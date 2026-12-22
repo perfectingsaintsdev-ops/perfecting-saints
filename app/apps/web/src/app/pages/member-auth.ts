@@ -42,7 +42,7 @@ export class MemberLoginPage {
       const user = await this.auth.login(this.login, this.password);
       this.toast.ok(`Welcome back, ${user.name.split(' ')[0]}`);
       const next = this.route.snapshot.queryParamMap.get('next');
-      await this.router.navigateByUrl(next || this.auth.homeFor(user));
+      await this.router.navigateByUrl(next || '/');
     } catch (err) {
       if (isApiError(err) && err.fields) this.fields.set(err.fields);
       this.toast.bad(err instanceof Error ? err.message : 'Could not sign in');
