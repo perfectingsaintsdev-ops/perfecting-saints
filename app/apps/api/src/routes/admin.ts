@@ -7,11 +7,12 @@ import {
   AuditLog, Thread,
 } from '../models.js';
 import {
-  asyncHandler, ok, bad, notFound, forbidden, zErr, audit, hashPassword, normaliseCell, E164,
+  asyncHandler, ok, bad, notFound, forbidden, zErr, audit, hashPassword, newTempPassword, normaliseCell, E164,
   publicUser, isValidId, BCRYPT_COST,
 } from '../lib/util.js';
 import { requireAuth, requireRole, isStaff, requireCareAccess } from '../middleware/auth.js';
 import bcrypt from 'bcryptjs';
+import { RefreshToken } from '../models.js';
 import { sendMail, mailTemplate, escapeHtml } from '../lib/mail.js';
 import { notifyUser } from '../lib/push.js';
 
@@ -69,12 +70,13 @@ r.post('/users', managers, asyncHandler(async (req, res) => {
   const cell = normaliseCell(d.cell);
   if (!E164.test(cell)) throw bad('Enter a valid cell number', { cell: 'Use a number like 082 000 0000' });
   if (await User.exists({ cell })) throw bad('A member with this cell number already exists', { cell: 'Already in use' });
-  const tempPw = d.password ?? ('PS-' + Math.random().toString(36).slice(2, 10));
+  const tempPw = d.password ?? newTempPassword();
   const u = await User.create({
     name: d.name, cell, email: d.email ? d.email.toLowerCase() : undefined, role: d.role, status: d.status,
     suburb: d.suburb, ministries: d.ministries ?? [], dob: d.dob ? new Date(d.dob) : undefined,
     passwordHash: await hashPassword(tempPw), consent: { privacyAt: new Date(), directory: true, photos: false },
     memberSince: new Date(),
+    mustChangePassword: true,
   });
   await audit(req, 'admin.user.create', 'User', String(u._id));
   ok(res, { user: publicUser(u.toObject()), tempPassword: d.password ? undefined : tempPw }, 201);
@@ -104,9 +106,11 @@ r.patch('/users/:id', managers, asyncHandler(async (req, res) => {
 r.post('/users/:id/reset-password', managers, asyncHandler(async (req, res) => {
   const u = await User.findById(req.params['id']);
   if (!u) throw notFound('Member not found');
-  const temp = 'PS-' + Math.random().toString(36).slice(2, 10);
+  const temp = newTempPassword();
   u.passwordHash = await hashPassword(temp);
+  u.mustChangePassword = true;
   await u.save();
+  await RefreshToken.updateMany({ userId: u._id, revokedAt: null }, { revokedAt: new Date() });
   await audit(req, 'admin.user.reset-password', 'User', String(u._id));
   ok(res, { ok: true, tempPassword: temp });
 }));

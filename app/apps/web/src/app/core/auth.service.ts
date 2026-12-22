@@ -4,7 +4,7 @@ import { ApiService } from './api.service';
 import { I18nService } from './i18n.service';
 
 export interface User {
-  id: string; name: string; cell: string; email?: string; role: string; status: string;
+  id: string; name: string; cell: string; email?: string; role: string; status: string; mustChangePassword?: boolean;
   suburb?: string; ministries?: string[]; language?: string; theme?: string;
   consent?: { directory?: boolean; photos?: boolean };
   notifyPrefs?: Record<string, boolean>;
@@ -67,6 +67,12 @@ export class AuthService {
     this.user.set(res.user);
     void this.i18n.set(res.user.language);
     return res.user;
+  }
+
+  async changePassword(current: string, next: string) {
+    const res = await this.api.post<{ user: User; accessToken: string }>('/me/password', { current, next });
+    this.api.setToken(res.accessToken);
+    this.user.set(res.user);
   }
 
   async logout() {

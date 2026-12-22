@@ -135,7 +135,7 @@ async save() {
 this.busy.set(true);
 try { const u = await this.api.patch<{ id: string; name: string; cell: string; email?: string; role: string; status: string; suburb?: string; address?: string; memberSince?: string; consent?: { directory?: boolean; photos?: boolean }; twoFA?: { enabled: boolean }; lastLoginAt?: string }>('/admin/users/' + this.u()!.id, this.form); this.u.set(u); this.toast.ok('Saved'); } catch (err) { this.toast.bad(err instanceof Error ? err.message : 'Could not save'); } finally { this.busy.set(false); }
 }
-async resetPw() { try { const r = await this.api.post<{ tempPassword: string }>(`/admin/users/${this.u()!.id}/reset-password`); this.toast.ok('Temporary password: ' + r.tempPassword); } catch (err) { this.toast.bad(err instanceof Error ? err.message : 'Could not reset'); } }
+async resetPw() { try { const r = await this.api.post<{ tempPassword: string }>(`/admin/users/${this.u()!.id}/reset-password`); prompt('Temporary password. Copy it now, it is shown only once:', r.tempPassword); } catch (err) { this.toast.bad(err instanceof Error ? err.message : 'Could not reset'); } }
 async remove() { if (!confirm('Delete this member and their personal data? Attendance counts are kept anonymously.')) return; try { await this.api.del('/admin/users/' + this.u()!.id); this.toast.ok('Member deleted'); await this.router.navigateByUrl('/admin/members'); } catch (err) { this.toast.bad(err instanceof Error ? err.message : 'Could not delete'); } }
 }
 
@@ -161,7 +161,11 @@ export class AddMemberPage {
 private router = inject(Router);
 form = { name: '', cell: '', email: '', role: 'member', status: 'member', suburb: '' };
 payload = () => ({ ...this.form, email: this.form.email || undefined });
-done = () => { void this.router.navigateByUrl('/admin/members'); };
+done = (result?: unknown) => {
+  const temp = (result as { tempPassword?: string } | undefined)?.tempPassword;
+  if (temp) prompt('Temporary password. Copy it now, it is shown only once:', temp);
+  void this.router.navigateByUrl('/admin/members');
+};
 }
 
 /* =================== Visitors =================== */

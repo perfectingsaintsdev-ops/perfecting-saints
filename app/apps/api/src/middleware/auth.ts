@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { User, type Role } from '../models.js';
-import { forbidden, unauthorised, verifyAccess } from '../lib/util.js';
+import { forbidden, HttpError, unauthorised, verifyAccess } from '../lib/util.js';
 
 export async function requireAuth(req: Request, _res: Response, next: NextFunction) {
   try {
@@ -16,6 +16,11 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
     const user = await User.findById(payload.sub);
     if (!user) throw unauthorised('Account not found');
     if (user.status === 'inactive') throw forbidden('This account is inactive. Please contact the church office.');
+    // With a temporary password, only reading the profile and setting a new one are allowed.
+    const route = `${req.method} ${req.originalUrl.split('?')[0]}`;
+    if (user.mustChangePassword && route !== 'GET /api/v1/me' && route !== 'POST /api/v1/me/password') {
+      throw new HttpError(403, 'Please set a new password first', 'password_change_required');
+    }
     req.user = user as never;
     req.auth = payload;
     next();

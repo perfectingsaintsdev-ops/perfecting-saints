@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { PublicLayout } from './layout/public-layout';
 import { MemberShell } from './layout/member-shell';
 import { AdminShell } from './layout/admin-shell';
-import { adminGuard, authGuard, careGuard, financeGuard, guestGuard, managerGuard, roleGuard, staffGuard } from './core/guards';
+import { adminGuard, authGuard, careGuard, financeGuard, guestGuard, managerGuard, roleGuard, signedInGuard, staffGuard } from './core/guards';
 
 export const routes: Routes = [
   /* ---------- public site ---------- */
@@ -49,6 +49,7 @@ export const routes: Routes = [
   },
 
   /* ---------- member app ---------- */
+  { path: 'app/change-password', canActivate: [signedInGuard], loadComponent: () => import('./pages/change-password').then((m) => m.ChangePasswordPage), title: 'Set password' },
   { path: 'app/member-login', canActivate: [guestGuard], loadComponent: () => import('./pages/member-auth').then((m) => m.MemberLoginPage), title: 'Log in' },
   { path: 'app/member-register', canActivate: [guestGuard], loadComponent: () => import('./pages/member-auth').then((m) => m.MemberRegisterPage), title: 'Create account' },
   { path: 'app/member-reset', loadComponent: () => import('./pages/member-auth').then((m) => m.MemberResetPage), title: 'Forgot password' },

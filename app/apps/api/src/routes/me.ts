@@ -3,10 +3,11 @@ import { z } from 'zod';
 import {
   User, Family, Event, Rsvp, Notification, Group, PrayerRequest, Testimony, JournalEntry,
   ReadingPlan, PlanProgress, KidsCheckin, KidsClass, CareRequest, Thread, Attendance,
-  VolunteerApplication, Roster, DataRequest,
+  VolunteerApplication, Roster, DataRequest, RefreshToken,
 } from '../models.js';
 import {
   asyncHandler, ok, bad, notFound, zErr, audit, publicUser, publicEvent, isValidId,
+  hashPassword, checkPassword, validatePassword, issueTokens,
 } from '../lib/util.js';
 import { requireAuth } from '../middleware/auth.js';
 import { notifyRole } from '../lib/push.js';
@@ -19,6 +20,24 @@ async function getFamily(user: any) {
   const f = await Family.findById(user.familyId).lean();
   return f ? { members: f.members ?? [], children: f.children ?? [] } : { members: [], children: [] };
 }
+
+/* ---------------- password ---------------- */
+r.post('/me/password', asyncHandler(async (req, res) => {
+  const parsed = z.object({ current: z.string().min(1, 'Enter your current password'), next: z.string().min(1, 'Enter a new password') }).safeParse(req.body);
+  if (!parsed.success) throw zErr(parsed.error);
+  const { current, next } = parsed.data;
+  const user = await User.findById(req.user!._id).select('+passwordHash');
+  if (!user?.passwordHash || !(await checkPassword(current, user.passwordHash))) throw bad('Your current password is not correct', { current: 'Not correct' });
+  const problem = validatePassword(next) ?? (next === current ? 'Choose a different password' : null);
+  if (problem) throw bad(problem, { next: problem });
+  user.passwordHash = await hashPassword(next);
+  user.mustChangePassword = false;
+  await user.save();
+  await RefreshToken.updateMany({ userId: user._id, revokedAt: null }, { revokedAt: new Date() });
+  await audit(req, 'auth.password-change', 'User', String(user._id));
+  const tokens = await issueTokens(req, res, user as never);
+  ok(res, { user: publicUser(user.toObject()), accessToken: tokens.accessToken });
+}));
 
 /* ---------------- profile ---------------- */
 r.get('/me', asyncHandler(async (req, res) => ok(res, { user: publicUser(req.user!.toObject()), family: await getFamily(req.user!) })));

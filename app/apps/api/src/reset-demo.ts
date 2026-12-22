@@ -9,7 +9,7 @@ const others = ['thandi@example.com', 'sipho@example.com', 'lerato@example.com',
 
 async function reset() {
   const password = process.env['SEED_PASSWORD'] ?? '';
-  const problem = password.length < 12 ? 'Use at least 12 characters' : validatePassword(password);
+  const problem = validatePassword(password);
   if (problem) throw new Error(`SEED_PASSWORD: ${problem}`);
 
   const db = await connectDb();

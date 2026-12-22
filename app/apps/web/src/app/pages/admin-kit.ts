@@ -125,16 +125,15 @@ export class AdminFormComponent {
   @Input() method: 'POST' | 'PATCH' = 'POST';
   @Input() submitLabel = 'Save';
   @Input() payload: () => Record<string, unknown> = () => ({});
-  @Input() afterSave: () => void = () => undefined;
+  @Input() afterSave: (result?: unknown) => void = () => undefined;
   readonly busy = signal(false);
   async submit() {
     this.busy.set(true);
     try {
       const body = this.payload();
-      if (this.method === 'PATCH') await this.api.patch(this.endpoint, body);
-      else await this.api.post(this.endpoint, body);
+      const result = this.method === 'PATCH' ? await this.api.patch(this.endpoint, body) : await this.api.post(this.endpoint, body);
       this.toast.ok('Saved');
-      this.afterSave();
+      this.afterSave(result);
     } catch (err) {
       const e = err as Error & { fields?: Record<string, string> };
       this.toast.bad(e.fields ? Object.values(e.fields)[0] : e.message || 'Could not save');

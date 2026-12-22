@@ -145,6 +145,7 @@ export function publicUser(u: Record<string, unknown>) {
     email: u['email'],
     role: u['role'],
     status: u['status'],
+    mustChangePassword: u['mustChangePassword'] === true,
     suburb: u['suburb'],
     ministries: u['ministries'],
     language: u['language'],
@@ -174,6 +175,14 @@ export function publicEvent(e: Record<string, unknown>, goingCount?: number) {
     series: e['series'],
     goingCount: goingCount ?? 0,
   };
+}
+
+/** 'Ps-' + 8 random characters + one digit: always 12 long, with letters and a number. */
+export function newTempPassword(): string {
+  const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let out = 'Ps-';
+  for (let i = 0; i < 8; i++) out += chars[crypto.randomInt(chars.length)];
+  return out + String(crypto.randomInt(10));
 }
 
 export function validatePassword(pw: string): string | null {

@@ -141,9 +141,11 @@ r.post('/reset', loginLimiter, asyncHandler(async (req, res) => {
   const raw = parsed.data.login.trim();
   const user = await User.findOne({ $or: [{ cell: normaliseCell(raw) }, { email: raw.toLowerCase() }] });
   if (!user || (user as any).resetCode !== sha256(parsed.data.code)) throw unauthorised('That code is not valid.');
+  const sentAt = new Date((user as any).resetCodeAt ?? 0).getTime();
+  if (sentAt < Date.now() - 15 * 60 * 1000) throw unauthorised('That code has expired. Please ask for a new one.');
   user.passwordHash = await hashPassword(parsed.data.password);
   await user.save();
-  await User.updateOne({ _id: user._id }, { $unset: { resetCode: 1, resetCodeAt: 1 } });
+  await User.updateOne({ _id: user._id }, { $set: { mustChangePassword: false }, $unset: { resetCode: 1, resetCodeAt: 1 } });
   await RefreshToken.updateMany({ userId: user._id, revokedAt: null }, { revokedAt: new Date() });
   await audit(req, 'auth.reset', 'User', String(user._id));
   ok(res, { ok: true });

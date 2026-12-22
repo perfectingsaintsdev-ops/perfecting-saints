@@ -21,6 +21,7 @@ const userSchema = new Schema(
     cell: { type: String, required: true, unique: true, index: true },
     email: { type: String, lowercase: true, trim: true, index: true, sparse: true },
     passwordHash: { type: String, select: false },
+    mustChangePassword: { type: Boolean, default: false },
     role: { type: String, enum: ROLES, default: 'member', index: true },
     status: { type: String, enum: ['visitor', 'new', 'member', 'leader', 'inactive'], default: 'new' },
     dob: Date,

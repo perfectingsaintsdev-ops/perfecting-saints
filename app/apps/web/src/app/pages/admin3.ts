@@ -488,7 +488,8 @@ export class AdminLoginPage {
     this.busy.set(true);
     try {
       const u = await this.auth.login(this.login, this.password);
-      if (!this.auth.isStaff()) { this.toast.info('Signed in as a member. Opening the member app.'); await this.router.navigateByUrl('/app/member-home'); }
+      if (u.mustChangePassword) await this.router.navigateByUrl('/app/change-password');
+      else if (!this.auth.isStaff()) { this.toast.info('Signed in as a member. Opening the member app.'); await this.router.navigateByUrl('/app/member-home'); }
       else await this.router.navigateByUrl('/admin/admin-dash');
       this.toast.ok(`Welcome, ${u.name.split(' ')[0]}`);
     } catch (err) { this.toast.bad(err instanceof Error ? err.message : 'Could not sign in'); } finally { this.busy.set(false); }
