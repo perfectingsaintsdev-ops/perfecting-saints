@@ -135,7 +135,7 @@ export class HomePage implements OnInit {
         </div>
         <aside class="side card col-s">
           <h3 class="h4">Visit us</h3>
-          <p class="sm">12 Church Street<br>Johannesburg</p>
+          <p class="sm">Geneva Rd, South Hills<br>Johannesburg, 2197</p>
           <p class="sm"><strong>Sunday Service</strong> 09:00</p>
           <a class="btn btn-flame btn-sm btn-block" routerLink="/new-here">Plan your visit</a>
           <a class="btn btn-ghost btn-sm btn-block" routerLink="/contact">Contact us</a>

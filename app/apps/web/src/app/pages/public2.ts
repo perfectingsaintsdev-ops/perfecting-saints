@@ -250,7 +250,7 @@ selector: 'app-live',
 standalone: true,
 imports: [PageHero, SectionComponent, RouterLink],
 template: `<app-phero eyebrow="Live" title="Live service" lead="When we stream, the video appears here. Sundays from 09:00."></app-phero>
-  <app-section><div class="card col"><h2 class="h3">Not live right now</h2><p class="sm muted">The next service starts Sunday at 09:00. Join us in person at 12 Church Street or watch the latest sermon.</p><div class="row-s"><a class="btn btn-flame btn-sm" routerLink="/watch">Latest sermons</a><a class="btn btn-ghost btn-sm" routerLink="/events">Upcoming events</a></div></div></app-section>`,
+  <app-section><div class="card col"><h2 class="h3">Not live right now</h2><p class="sm muted">The next service starts Sunday at 09:00. Join us in person at Geneva Rd, South Hills or watch the latest sermon.</p><div class="row-s"><a class="btn btn-flame btn-sm" routerLink="/watch">Latest sermons</a><a class="btn btn-ghost btn-sm" routerLink="/events">Upcoming events</a></div></div></app-section>`,
 })
 export class LivePage {}
 
