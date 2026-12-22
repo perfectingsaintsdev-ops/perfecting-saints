@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "dist/web/browser",
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+}
