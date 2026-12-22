@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
+import { connectDb } from './db.js';
 import authRoutes from './routes/auth.js';
 import publicRoutes from './routes/public.js';
 import meRoutes from './routes/me.js';
@@ -37,6 +38,11 @@ export function createApp() {
 
   /* API */
   app.get('/api/v1/health', (_req, res) => res.json({ ok: true, time: new Date().toISOString(), env: config.env }));
+  // Vercel never runs server.ts, so connect on demand (connectDb returns at once when already connected).
+  app.use('/api/v1', async (_req, _res, next) => {
+    await connectDb();
+    next();
+  });
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1/public', publicRoutes);
   app.use('/api/v1', meRoutes);
@@ -77,3 +83,6 @@ export function createApp() {
 
   return app;
 }
+
+// Vercel uses this file as the function entry and needs a default export.
+export default createApp();

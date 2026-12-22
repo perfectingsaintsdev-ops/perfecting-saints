@@ -274,6 +274,7 @@ function checkMongodump(): boolean {
 
 r.post('/backup', requireRole('pastor', 'admin'), asyncHandler(async (req, res) => {
   if (!config.mongoUri) throw bad('MONGODB_URI is not configured');
+  if (process.env['VERCEL']) throw new (await import('../lib/util.js')).HttpError(501, 'Backups are not available on this hosting. Use MongoDB Atlas backups.', 'backup_unavailable');
   const dir = path.join(config.apiRoot, 'backups');
   fs.mkdirSync(dir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
