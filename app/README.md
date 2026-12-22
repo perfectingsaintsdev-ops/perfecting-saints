@@ -1,6 +1,6 @@
-# Perfecting Saints app
+# Perfecting Centre Church app
 
-Monorepo for the Perfecting Saints church app.
+Monorepo for the Perfecting Centre Church app.
 
 - `apps/web` — Angular PWA (public site, member app, admin) on port 4200.
 - `apps/api` — Express + MongoDB API under `/api/v1` on port 4000.

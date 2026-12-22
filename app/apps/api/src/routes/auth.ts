@@ -51,9 +51,9 @@ r.post('/register', registerLimiter, asyncHandler(async (req, res) => {
   await audit(req, 'auth.register', 'User', String(user._id));
   if (user.email) {
     await sendMail({
-      to: user.email, subject: 'Welcome to Perfecting Saints',
+      to: user.email, subject: 'Welcome to Perfecting Centre Church',
       text: `Hi ${user.name}, welcome! Your account is ready.`,
-      html: mailTemplate('Welcome to the family', `<p>Hi ${escapeHtml(user.name)},</p><p>Your Perfecting Saints account is ready. Open the app to add your family, see events and find a group.</p>`),
+      html: mailTemplate('Welcome to the family', `<p>Hi ${escapeHtml(user.name)},</p><p>Your Perfecting Centre Church account is ready. Open the app to add your family, see events and find a group.</p>`),
     });
   }
   const tokens = await issueTokens(req, res, user as never);
@@ -114,7 +114,7 @@ r.post('/forgot', loginLimiter, asyncHandler(async (req, res) => {
     (user as any).resetCode = sha256(code);
     (user as any).resetCodeAt = new Date();
     await User.updateOne({ _id: user._id }, { $set: { resetCode: sha256(code), resetCodeAt: new Date() } });
-    if (user.email) await sendMail({ to: user.email, subject: 'Your Perfecting Saints code', text: `Your code is ${code}. It expires in 15 minutes.` });
+    if (user.email) await sendMail({ to: user.email, subject: 'Your Perfecting Centre Church code', text: `Your code is ${code}. It expires in 15 minutes.` });
     await audit(req, 'auth.forgot', 'User', String(user._id));
     ok(res, { ok: true, message: 'If that account exists we sent a code.' });
   } else {
@@ -156,7 +156,7 @@ r.post('/2fa/setup', requireAuth, asyncHandler(async (req, res) => {
   const user = req.user!;
   const code = newCode(6);
   await User.updateOne({ _id: user._id }, { $set: { 'twoFA.code': sha256(code), 'twoFA.codeAt': new Date() } });
-  if (user.email) await sendMail({ to: user.email, subject: 'Enable two-step sign in', text: `Your Perfecting Saints code is ${code}.` });
+  if (user.email) await sendMail({ to: user.email, subject: 'Enable two-step sign in', text: `Your Perfecting Centre Church code is ${code}.` });
   ok(res, { ok: true, message: 'We sent a code to your email and cell.' });
 }));
 

@@ -462,5 +462,5 @@ readonly items = signal<{ name: string; cell?: string; date: string; age?: numbe
 readonly loading = signal(true);
 ngOnInit() { void this.load(); }
 async load() { this.loading.set(true); try { this.items.set(await this.api.get('/admin/birthdays')); } finally { this.loading.set(false); } }
-wa(b: { name: string; cell?: string }) { return `https://wa.me/${(b.cell ?? '').replace(/^\+/, '')}?text=${encodeURIComponent(`Happy birthday from Perfecting Saints! We thank God for you.`)}`; }
+wa(b: { name: string; cell?: string }) { return `https://wa.me/${(b.cell ?? '').replace(/^\+/, '')}?text=${encodeURIComponent(`Happy birthday from Perfecting Centre Church! We thank God for you.`)}`; }
 }

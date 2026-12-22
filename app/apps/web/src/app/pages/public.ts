@@ -34,7 +34,7 @@ export class SearchField {
     <section class="hero">
       <div class="wrap col" style="gap:20px">
         <span class="eyebrow">Welcome home</span>
-        <h1 class="h1">Perfecting Saints</h1>
+        <h1 class="h1">Perfecting Centre Church</h1>
         <p class="lead" style="max-width:54ch">A family of believers in Cape Town, growing in the love of God and serving our city. Come as you are.</p>
         <div class="row-s">
           <a class="btn btn-flame" routerLink="/new-here">I'm new here</a>
@@ -120,7 +120,7 @@ export class HomePage implements OnInit {
   standalone: true,
   imports: [PageHero, SectionComponent, RouterLink],
   template: `
-    <app-phero eyebrow="About us" title="We are Perfecting Saints" lead="A family of believers in Cape Town, growing in the love of God and serving our city."></app-phero>
+    <app-phero eyebrow="About us" title="We are Perfecting Centre Church" lead="A family of believers in Cape Town, growing in the love of God and serving our city."></app-phero>
     <app-section>
       <div class="split">
         <div class="main col">
@@ -150,7 +150,7 @@ export class AboutPage {}
   standalone: true,
   imports: [PageHero, SectionComponent, AvatarComponent],
   template: `
-    <app-phero eyebrow="Leadership" title="Our leaders" lead="The pastors, elders and ministry leaders who serve Perfecting Saints."></app-phero>
+    <app-phero eyebrow="Leadership" title="Our leaders" lead="The pastors, elders and ministry leaders who serve Perfecting Centre Church."></app-phero>
     <app-section>
       <div class="g3">
         @for (p of people; track p.name) {

@@ -12,7 +12,7 @@ async function main() {
   }
   const app = createApp();
   app.listen(config.port, () => {
-    console.log(`Perfecting Saints API listening on http://localhost:${config.port} (${config.env})`);
+    console.log(`Perfecting Centre Church API listening on http://localhost:${config.port} (${config.env})`);
   });
 }
 

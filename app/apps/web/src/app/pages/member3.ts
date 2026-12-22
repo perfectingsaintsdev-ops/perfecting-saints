@@ -325,7 +325,7 @@ standalone: true,
 imports: [RouterLink, IconComponent],
 template: `
     <div class="ph-top"><a routerLink="/app/member-home" aria-label="Back" style="color:var(--text);display:flex;min-height:44px;align-items:center"><app-icon name="back" [size]="24"></app-icon></a><h1 class="sp">Install the app</h1></div>
-    <div class="card card-s col-s"><h2 class="h3">Add Perfecting Saints to your home screen</h2><p class="sm muted">Works offline, opens like an app and keeps your reading streak.</p>
+    <div class="card card-s col-s"><h2 class="h3">Add Perfecting Centre Church to your home screen</h2><p class="sm muted">Works offline, opens like an app and keeps your reading streak.</p>
       <ol class="sm" style="padding-left:20px;margin:0"><li>On Android: tap the menu (⋮) and choose "Install app" or "Add to Home screen".</li><li>On iPhone: tap Share, then "Add to Home Screen".</li><li>On a computer: look for the install icon in the address bar.</li></ol>
       @if (canInstall()) { <button class="btn btn-flame btn-block" type="button" (click)="install()">Install now</button> }
     </div>`,

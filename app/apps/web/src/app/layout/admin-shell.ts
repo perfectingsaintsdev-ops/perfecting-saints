@@ -31,7 +31,7 @@ export const ADMIN_NAV: { group: string; items: [string, string, string][] }[] =
   template: `
     <div class="adm">
       <aside class="adm-side" aria-label="Admin menu">
-        <a class="brand" routerLink="/" style="padding:4px 12px 16px;font-size:18px"><app-mark [size]="26"></app-mark>Perfecting Saints</a>
+        <a class="brand" routerLink="/" style="padding:4px 12px 16px;font-size:18px"><app-mark [size]="26"></app-mark>Perfecting Centre Church</a>
         @for (g of nav; track g.group) {
           @if (g.group) { <div class="sgrp">{{ g.group }}</div> }
           @for (i of g.items; track i[2]) {

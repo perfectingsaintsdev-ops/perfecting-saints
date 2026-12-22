@@ -375,7 +375,7 @@ const settingsSchema = new Schema(
   {
     key: { type: String, unique: true, default: 'church' },
     church: {
-      name: { type: String, default: 'Perfecting Saints' },
+      name: { type: String, default: 'Perfecting Centre Church' },
       pastor: { type: String, default: 'Pastor Sipho Dlamini' },
       phone: String,
       whatsapp: String,

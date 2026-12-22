@@ -1,6 +1,6 @@
 # Embedding the Bible Reader in the church app
 
-Goal: members open the Bible, reading plans and study tools inside the Perfecting Saints app. Reuse `bible-reader/` as is. Do not rewrite it in Angular.
+Goal: members open the Bible, reading plans and study tools inside the Perfecting Centre Church app. Reuse `bible-reader/` as is. Do not rewrite it in Angular.
 
 ## Architecture
 - Church app (Angular PWA) at `https://DOMAIN/`, service worker scope `/`.

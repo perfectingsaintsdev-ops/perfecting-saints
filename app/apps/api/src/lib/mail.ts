@@ -43,11 +43,11 @@ export function mailTemplate(title: string, bodyHtml: string): string {
   return `<!doctype html><html><body style="margin:0;background:#F5F5FB;font-family:Figtree,Segoe UI,Arial,sans-serif;color:#181A38">
 <div style="max-width:560px;margin:0 auto;padding:24px">
 <div style="background:#14163A;color:#fff;border-radius:16px 16px 0 0;padding:20px 24px;font-weight:800;font-size:20px">
-<span style="color:#F29A2E">&#9679;</span> Perfecting Saints</div>
+<span style="color:#F29A2E">&#9679;</span> Perfecting Centre Church</div>
 <div style="background:#fff;border:1px solid #E1E2F0;border-top:0;border-radius:0 0 16px 16px;padding:24px">
 <h1 style="font-size:22px;margin:0 0 12px">${title}</h1>
 <div style="font-size:16px;line-height:1.55">${bodyHtml}</div>
-<p style="margin-top:24px;font-size:13px;color:#575A7B">Perfecting Saints church office. This email was sent because you have an account or asked to hear from us. Reply to opt out at any time.</p>
+<p style="margin-top:24px;font-size:13px;color:#575A7B">Perfecting Centre Church office. This email was sent because you have an account or asked to hear from us. Reply to opt out at any time.</p>
 </div></div></body></html>`;
 }
 

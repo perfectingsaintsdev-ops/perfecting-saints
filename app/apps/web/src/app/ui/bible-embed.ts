@@ -95,7 +95,7 @@ case 'bible:chapter':
 if (data.ref) sessionStorage.setItem('ps_bible_last', data.ref);
 break;
 case 'bible:share': {
-const text = data.text ?? `${data.ref ?? 'Bible'} - Perfecting Saints`;
+const text = data.text ?? `${data.ref ?? 'Bible'} - Perfecting Centre Church`;
 window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 break;
 }

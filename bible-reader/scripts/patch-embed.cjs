@@ -91,7 +91,7 @@ rep(
     const shareData = {`,
   `  const handleShareApp = useCallback(async () => {
     if (embed.on) {
-      postToHost({ type: 'bible:share', ref: currentBook ? osisRef(currentBook.name, currentChapter) : '', text: currentBook ? \`\${currentBook.name} \${currentChapter} - Perfecting Saints\` : 'Bible - Perfecting Saints' });
+      postToHost({ type: 'bible:share', ref: currentBook ? osisRef(currentBook.name, currentChapter) : '', text: currentBook ? \`\${currentBook.name} \${currentChapter} - Perfecting Centre Church\` : 'Bible - Perfecting Centre Church' });
       return;
     }
     const shareData = {`,

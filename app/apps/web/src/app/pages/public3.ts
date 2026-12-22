@@ -376,7 +376,7 @@ export class KidsPage {
   standalone: true,
   imports: [PageHero, SectionComponent, RouterLink],
   template: `
-    <app-phero eyebrow="Privacy and POPIA" title="Your privacy matters" lead="How Perfecting Saints collects, uses and protects your personal information."></app-phero>
+    <app-phero eyebrow="Privacy and POPIA" title="Your privacy matters" lead="How Perfecting Centre Church collects, uses and protects your personal information."></app-phero>
     <app-section>
       <div class="split">
         <div class="main card col">
@@ -396,7 +396,7 @@ export class PrivacyPage {}
   standalone: true,
   imports: [PageHero, SectionComponent],
   template: `
-    <app-phero eyebrow="Terms and accessibility" title="Using this app" lead="The simple rules for using the Perfecting Saints app and website."></app-phero>
+    <app-phero eyebrow="Terms and accessibility" title="Using this app" lead="The simple rules for using the Perfecting Centre Church app and website."></app-phero>
     <app-section>
       <div class="main card col">
         <h2 class="h3">Accessibility</h2><p class="sm">We aim for WCAG 2.2 AA: real buttons and links, 44px targets, labels on every input, visible focus and screen reader friendly toasts.</p>

@@ -2,7 +2,7 @@
   "buildCommand": "npm run build && cd ../../../bible-reader && npm ci --ignore-scripts && npm run build && cp -r dist ../app/apps/web/dist/web/browser/bible",
   "outputDirectory": "dist/web/browser",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://perfecting-saints-api.vercel.app/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://perfecting-centre-api.vercel.app/api/:path*" },
     { "source": "/((?!api/|bible/).*)", "destination": "/index.html" }
   ]
 }

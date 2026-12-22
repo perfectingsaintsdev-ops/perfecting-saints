@@ -10,7 +10,7 @@ export const routes: Routes = [
     path: '',
     component: PublicLayout,
     children: [
-      { path: '', loadComponent: () => import('./pages/public').then((m) => m.HomePage), title: 'Perfecting Saints' },
+      { path: '', loadComponent: () => import('./pages/public').then((m) => m.HomePage), title: 'Perfecting Centre Church' },
       { path: 'about', loadComponent: () => import('./pages/public').then((m) => m.AboutPage), title: 'About us' },
       { path: 'leadership', loadComponent: () => import('./pages/public').then((m) => m.LeadershipPage), title: 'Leadership' },
       { path: 'ministries', loadComponent: () => import('./pages/public').then((m) => m.MinistriesPage), title: 'Ministries' },

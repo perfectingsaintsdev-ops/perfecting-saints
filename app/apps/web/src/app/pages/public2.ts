@@ -106,7 +106,7 @@ try {
 this.e.set(await this.api.get(`/public/events/${this.route.snapshot.paramMap.get('slug')}`));
 } catch (err) { this.error.set(err instanceof Error ? err.message : 'Event not found'); } finally { this.loading.set(false); }
 }
-waLink() { return 'https://wa.me/?text=' + encodeURIComponent(`${this.e().title} - Perfecting Saints`); }
+waLink() { return 'https://wa.me/?text=' + encodeURIComponent(`${this.e().title} - Perfecting Centre Church`); }
 async submit() {
 this.fields.set({});
 this.busy.set(true);

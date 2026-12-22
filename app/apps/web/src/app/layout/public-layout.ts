@@ -28,7 +28,7 @@ const NAV = [
       @if (!api.online()) { <div class="offline-bar" role="status">You are offline. Some pages may not load.</div> }
       <header class="hdr">
         <div class="hdr-in">
-          <a class="brand" routerLink="/"><app-mark [size]="30"></app-mark>Perfecting Saints</a>
+          <a class="brand" routerLink="/"><app-mark [size]="30"></app-mark>Perfecting Centre Church</a>
           <nav class="nav" aria-label="Main">
             @for (n of nav; track n[0]) { <a [routerLink]="n[0]" routerLinkActive="on">{{ n[1] | t }}</a> }
             @for (n of myNav(); track n[0]) { <a [routerLink]="n[0]" routerLinkActive="on">{{ n[1] }}</a> }
@@ -48,7 +48,7 @@ const NAV = [
         <div class="wrap col" style="gap:32px">
           <div class="g4">
             <div class="col-s">
-              <a class="brand" routerLink="/"><app-mark [size]="26"></app-mark>Perfecting Saints</a>
+              <a class="brand" routerLink="/"><app-mark [size]="26"></app-mark>Perfecting Centre Church</a>
               <p class="sm" style="margin-top:8px">A family of believers in Cape Town, growing in the love of God and serving our city.</p>
             </div>
             <div class="col-s">
@@ -66,7 +66,7 @@ const NAV = [
           </div>
           <hr class="hr" style="opacity:.2">
           <div class="row sm" style="justify-content:space-between">
-            <span>&copy; {{ year }} Perfecting Saints</span>
+            <span>&copy; {{ year }} Perfecting Centre Church</span>
             <span class="row-s">
               <a routerLink="/privacy">Privacy and POPIA</a><a routerLink="/terms">Terms and accessibility</a><a routerLink="/gallery">Gallery</a><a routerLink="/requests">Life events</a><a routerLink="/counselling">Counselling</a><a routerLink="/give">Give</a><a routerLink="/news">Announcements</a><a routerLink="/live">Live</a><a routerLink="/search">Search</a>
             </span>

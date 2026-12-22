@@ -11,7 +11,7 @@
     "welcomeBack": "Welcome back", "login": "Log in", "signingIn": "Signing in...", "logout": "Sign out",
     "forgot": "Forgot your password?", "createAccount": "Create an account", "newHere": "New to the app?",
     "cellOrEmail": "Cell number or email", "password": "Password", "fullName": "Full name", "cell": "Cell number",
-    "email": "Email (optional)", "suburb": "Suburb or area", "consent": "I agree that Perfecting Saints may store my details, as described in the privacy notice (POPIA)."
+    "email": "Email (optional)", "suburb": "Suburb or area", "consent": "I agree that Perfecting Centre Church may store my details, as described in the privacy notice (POPIA)."
   },
   "member": {
     "home": "Home", "events": "Events", "word": "Word", "community": "Community", "me": "Me",

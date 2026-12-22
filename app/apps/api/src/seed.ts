@@ -14,13 +14,13 @@ async function upsert(model: any, filter: Record<string, unknown>, doc: Record<s
 
 async function seed() {
   await connectDb();
-  console.log('Seeding Perfecting Saints sample data...');
+  console.log('Seeding Perfecting Centre Church sample data...');
 
   /* settings */
   await upsert(Settings, { key: 'church' }, {
     key: 'church',
     church: {
-      name: 'Perfecting Saints',
+      name: 'Perfecting Centre Church',
       pastor: 'Pastor Sipho Dlamini',
       phone: '+27 21 555 0100',
       whatsapp: '+27820000000',
@@ -118,8 +118,8 @@ async function seed() {
   await upsert(ReadingPlan, { title: 'New Testament in a year' }, { title: 'New Testament in a year', description: 'A chapter a day through the New Testament.', days: 365, daysList: ntDays, active: true });
 
   /* content */
-  await upsert(Page, { slug: 'about' }, { slug: 'about', title: 'About us', published: true, sections: [{ type: 'text', visible: true, data: { heading: 'We are Perfecting Saints', body: 'A family of believers in Cape Town, growing in the love of God and serving our city.' } }] });
-  await upsert(Page, { slug: 'privacy' }, { slug: 'privacy', title: 'Privacy and POPIA', published: true, sections: [{ type: 'text', visible: true, data: { heading: 'Your privacy matters', body: 'Perfecting Saints collects only the information needed to care for you and run the church. You can ask for a copy of your data, correct it, or ask us to delete it at any time.' } }] });
+  await upsert(Page, { slug: 'about' }, { slug: 'about', title: 'About us', published: true, sections: [{ type: 'text', visible: true, data: { heading: 'We are Perfecting Centre Church', body: 'A family of believers in Cape Town, growing in the love of God and serving our city.' } }] });
+  await upsert(Page, { slug: 'privacy' }, { slug: 'privacy', title: 'Privacy and POPIA', published: true, sections: [{ type: 'text', visible: true, data: { heading: 'Your privacy matters', body: 'Perfecting Centre Church collects only the information needed to care for you and run the church. You can ask for a copy of your data, correct it, or ask us to delete it at any time.' } }] });
   await upsert(MediaItem, { title: 'Sunday worship' }, { album: 'Services', title: 'Sunday worship', url: 'https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1200', thumbUrl: 'https://images.unsplash.com/photo-1438032005730-c779502df39b?w=400', photoConsentOk: true, size: 120000 });
   await upsert(MediaItem, { title: 'Youth camp' }, { album: 'Youth', title: 'Youth camp', url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200', thumbUrl: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400', photoConsentOk: true, size: 98000 });
   await upsert(Announcement, { slug: 'service-time-change' }, { slug: 'service-time-change', title: 'Service time change this Sunday', body: 'This Sunday we start at 09:30 instead of 09:00. See you there!', category: 'urgent', audience: 'all', channels: ['push'], sentAt: new Date(), stats: { sent: 120, opened: 64 }, urgent: true });

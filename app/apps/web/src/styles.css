@@ -1,4 +1,4 @@
-/* Perfecting Saints global styles. Ported from assets/ui.css (visual truth) plus app additions. */
+/* Perfecting Centre Church global styles. Ported from assets/ui.css (visual truth) plus app additions. */
 :root{--ink:#14163A;--ink2:#1E2160;--indigo:#2C3190;--flame:#F29A2E;--flameInk:#8A4A05;--bg:#F5F5FB;--card:#FFFFFF;--line:#E1E2F0;--text:#181A38;--muted:#575A7B;--ok:#146C43;--okbg:#E3F4EA;--warn:#8A4A05;--warnbg:#FDEFD9;--bad:#A8231B;--badbg:#FCE6E4;--infobg:#E8E9FA;--disp:'Bricolage Grotesque',Figtree,system-ui,sans-serif}
 html.dark{--ink:#0B0C22;--ink2:#15173F;--indigo:#8E93F0;--flame:#F29A2E;--flameInk:#FFB65C;--bg:#0F1026;--card:#1A1C3D;--line:#2C2F5C;--text:#ECEDF8;--muted:#A8ABC9;--okbg:#123624;--warnbg:#3D2A0E;--badbg:#3D1512;--infobg:#24265C}
 *{box-sizing:border-box}

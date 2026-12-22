@@ -345,7 +345,7 @@ export class SettingsPage implements OnInit {
   private toast = inject(ToastService);
   readonly loading = signal(true);
   readonly busy = signal(false);
-  s = { church: { name: 'Perfecting Saints', pastor: '', phone: '', whatsapp: '', email: '', address: '' }, bankDetails: { bank: '', account: '', branch: '', ref: '' }, serviceTimes: [] as { name: string; day: string; time: string; place: string }[], privacy: { officer: '', email: '', retentionYears: 5 } };
+  s = { church: { name: 'Perfecting Centre Church', pastor: '', phone: '', whatsapp: '', email: '', address: '' }, bankDetails: { bank: '', account: '', branch: '', ref: '' }, serviceTimes: [] as { name: string; day: string; time: string; place: string }[], privacy: { officer: '', email: '', retentionYears: 5 } };
   async ngOnInit() {
     try {
       const r = await this.api.get<Record<string, any>>('/admin/settings');
@@ -468,7 +468,7 @@ export class MyAccountPage {
   template: `
     <div class="page" style="min-height:100vh;display:grid;place-items:center;padding:24px">
       <div class="card col" style="width:min(100%,420px);gap:14px">
-        <div class="row-s"><app-mark [size]="34"></app-mark><span class="h3">Perfecting Saints</span></div>
+        <div class="row-s"><app-mark [size]="34"></app-mark><span class="h3">Perfecting Centre Church</span></div>
         <h1 class="h2" style="font-size:28px">Staff sign in</h1>
         <p class="sm muted">For pastors, staff and ministry leaders.</p>
         <div class="field"><label class="lbl" for="al-id">Cell number or email</label><input class="in" id="al-id" [(ngModel)]="login" name="login" autocomplete="username"></div>
@@ -550,7 +550,7 @@ export class AdminResetPage {
   template: `
     <div class="page" style="min-height:100vh;display:grid;place-items:center;padding:24px">
       <div class="card col" style="width:min(100%,520px);gap:14px">
-        <div class="row-s"><app-mark [size]="34"></app-mark><span class="h3">Perfecting Saints</span></div>
+        <div class="row-s"><app-mark [size]="34"></app-mark><span class="h3">Perfecting Centre Church</span></div>
         <h1 class="h2" style="font-size:28px">First-time setup</h1>
         <p class="sm muted">If this is a fresh install, the first pastor account is created here. After that, sign in with it.</p>
         <div class="fgrid">

@@ -353,7 +353,7 @@ r.get('/kids/classes', asyncHandler(async (_req, res) => ok(res, await KidsClass
 
 r.get('/me/card', asyncHandler(async (req, res) => {
   const u = req.user!;
-  ok(res, { name: u.name, cell: u.cell, memberSince: u.memberSince, role: u.role, status: u.status, code: 'PS-' + String(u._id).slice(-6).toUpperCase(), church: 'Perfecting Saints' });
+  ok(res, { name: u.name, cell: u.cell, memberSince: u.memberSince, role: u.role, status: u.status, code: 'PS-' + String(u._id).slice(-6).toUpperCase(), church: 'Perfecting Centre Church' });
 }));
 
 r.post('/push/subscribe', asyncHandler(async (req, res) => {

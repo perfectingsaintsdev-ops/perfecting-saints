@@ -15,7 +15,7 @@ type FieldErrors = Record<string, string>;
   imports: [FormsModule, RouterLink, IconComponent, MarkComponent, NgClass],
   template: `
     <div class="ph-top"><h1 class="sp">Welcome back</h1></div>
-    <div class="row-s" style="gap:10px"><app-mark [size]="34"></app-mark><span class="h3">Perfecting Saints</span></div>
+    <div class="row-s" style="gap:10px"><app-mark [size]="34"></app-mark><span class="h3">Perfecting Centre Church</span></div>
     <div class="col" style="gap:14px">
       <div class="field"><label class="lbl" for="ml-id">Cell number or email</label><input class="in" id="ml-id" [(ngModel)]="login" name="login" placeholder="082 000 0000" autocomplete="username" [class.err]="fields()['login']"><div class="err-msg">{{ fields()['login'] }}</div></div>
       <div class="field"><label class="lbl" for="ml-pw">Password</label><input class="in" id="ml-pw" type="password" [(ngModel)]="password" name="password" placeholder="Your password" autocomplete="current-password" (keyup.enter)="submit()" [class.err]="fields()['password']"><div class="err-msg">{{ fields()['password'] }}</div></div>
@@ -64,7 +64,7 @@ export class MemberLoginPage {
       <div class="field"><label class="lbl" for="mr-area">Suburb or area</label><input class="in" id="mr-area" [(ngModel)]="form.suburb" name="suburb" placeholder="So we can suggest a group" autocomplete="address-level2"></div>
       <div class="field"><label class="lbl" for="mr-pw">Password</label><input class="in" id="mr-pw" type="password" [(ngModel)]="form.password" name="password" placeholder="At least 8 characters" autocomplete="new-password" [class.err]="fields()['password']"><div class="err-msg">{{ fields()['password'] }}</div></div>
     </div>
-    <label class="chk" for="mr-consent"><input type="checkbox" id="mr-consent" [(ngModel)]="form.consent" name="consent"><span>I agree that Perfecting Saints may store my details, as described in the <a routerLink="/privacy" style="color:var(--indigo)">privacy notice (POPIA)</a>.</span></label>
+    <label class="chk" for="mr-consent"><input type="checkbox" id="mr-consent" [(ngModel)]="form.consent" name="consent"><span>I agree that Perfecting Centre Church may store my details, as described in the <a routerLink="/privacy" style="color:var(--indigo)">privacy notice (POPIA)</a>.</span></label>
     <div class="err-msg">{{ fields()['consent'] }}</div>
     <button class="btn btn-ink btn-block" type="button" (click)="submit()" [disabled]="busy()">{{ busy() ? 'Creating...' : 'Continue' }}</button>
     <p class="sm muted" style="text-align:center">Already have an account? <a class="b" routerLink="/app/member-login" style="color:var(--indigo)">Log in</a></p>`,
@@ -81,7 +81,7 @@ export class MemberRegisterPage {
     this.busy.set(true);
     try {
       await this.auth.register({ ...this.form, email: this.form.email || undefined });
-      this.toast.ok('Welcome to Perfecting Saints');
+      this.toast.ok('Welcome to Perfecting Centre Church');
       await this.router.navigateByUrl('/app/member-home');
     } catch (err) {
       if (isApiError(err) && err.fields) this.fields.set(err.fields);

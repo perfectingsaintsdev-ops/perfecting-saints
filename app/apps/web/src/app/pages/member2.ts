@@ -305,7 +305,7 @@ template: `
     <div class="ph-top"><h1 class="sp">My member card</h1></div>
     @if (loading()) { <app-loading></app-loading> } @else if (card(); as c) {
       <div class="card-dark col" style="align-items:center;text-align:center;gap:12px;padding:26px 18px">
-        <span class="eyebrow">Perfecting Saints</span>
+        <span class="eyebrow">Perfecting Centre Church</span>
         <div style="background:#fff;border-radius:18px;padding:18px" [innerHTML]="qrSvg()"></div>
         <h2 class="h3">{{ c.name }}</h2>
         <span class="pill flame">{{ c.code }}</span>

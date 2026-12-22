@@ -1,4 +1,4 @@
-# Perfecting Saints: Implementation Spec
+# Perfecting Centre Church: Implementation Spec
 
 Read this first. Every screen in project/*.dc.html is the visual truth. Match layout, copy, spacing and classes in assets/ui.css. Do not invent features. Anything marked [placeholder] stays configurable in Settings.
 
